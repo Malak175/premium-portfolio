@@ -4,9 +4,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { defineConfig, type Plugin, type ViteDevServer } from "vite";
 
-// =============================================================================
-// Writes browser logs directly to files, trimmed when exceeding size limit
-// =============================================================================
 
 const PROJECT_ROOT = import.meta.dirname;
 const MAX_LOG_SIZE_BYTES = 1 * 1024 * 1024; // 1MB per log file
@@ -57,12 +54,6 @@ function writeToLogFile(source: LogSource, entries: unknown[]) {
   // Trim if exceeds max size
   trimLogFile(logPath, MAX_LOG_SIZE_BYTES);
 }
-
-/**
- * Vite plugin to collect browser debug logs
- * - Files: browserConsole.log, networkRequests.log, sessionReplay.log
- * - Auto-trimmed when exceeding 1MB (keeps newest entries)
- */
 
 
 const plugins = [
