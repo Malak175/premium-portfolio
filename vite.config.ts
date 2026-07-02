@@ -1,4 +1,3 @@
-import { jsxLocPlugin } from "@builder.io/vite-plugin-jsx-loc";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import fs from "node:fs";
@@ -69,7 +68,6 @@ function writeToLogFile(source: LogSource, entries: unknown[]) {
 const plugins = [
   react(),
   tailwindcss(),
-  jsxLocPlugin()
 ];
 export default defineConfig({
   plugins,
